@@ -1,0 +1,8 @@
+{
+  "name": "year-on-vinyl",
+  "version": "0.1.0",
+  "description": "Your year in code as a story you can tap through and listen to: git, GitHub and Claude Code, built by your own Claude as a private artifact.",
+  "author": { "name": "Dark-Player-jake", "url": "https://github.com/Dark-Player-jake" },
+  "license": "MIT",
+  "keywords": ["wrapped", "year-in-review", "git", "github", "artifact"]
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="__LANG__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A personal year in code as a story to tap through, in the spirit of year-end music recaps. Colourful portrait cards show commits, records, daily rhythm, Claude Code usage and project awards. The year is drawn as a vinyl record and can be played as a song. A searchable list of all projects sits at the end.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--tom:#e8412a;--pink:#ffc9d6;--dark:#2a0f18;--yel:#ffd84a;--wine:#8c1238;--white:#fff6f2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#14060b;color:var(--white);font:16px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;overflow:hidden}
+#phone{position:relative;height:min(calc(100% - 68px),920px);aspect-ratio:9/16;max-width:calc(100% - 32px);overflow:hidden;border-radius:26px;container-type:size;background:var(--bg);color:var(--fg);touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;transition:background-color .4s}
+@media(max-width:560px),(max-height:620px){#phone{width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0}}
+#segs{position:absolute;inset:12px 12px auto;display:flex;gap:3px;z-index:3}
+#segs span{flex:1;height:4px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,currentColor 28%,transparent)}
+#segs i{display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+#segs .done i{transform:none}#segs .cur i{animation:gx var(--dur) linear forwards}#segs .hold i{animation:none;transform:none}
+#top{position:absolute;top:22px;left:7cqw;right:3cqw;display:flex;align-items:center;z-index:3;font-weight:750}
+#top span{flex:1}
+#top button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+#top svg{width:22px;height:22px;fill:currentColor}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#story{position:absolute;inset:0;padding:84px 7cqw 6cqh;display:flex;flex-direction:column;gap:2.2cqh;overflow:hidden}
+#story>*:not(.disc){position:relative;z-index:1}
+#story p,#story h1,#story h2{margin:0}
+.fill{flex:1}
+.k{font-weight:650;font-size:clamp(15px,4.6cqw,22px)}
+h1,h2,.big,.mid,.st b{font-weight:880;font-stretch:84%;letter-spacing:-.015em}
+#story h1{font-size:clamp(46px,19cqw,100px);line-height:.92}
+#story h2{font-size:clamp(28px,10cqw,52px);line-height:1.04;text-wrap:balance;overflow-wrap:break-word}
+.big{font-size:clamp(60px,27cqw,150px);line-height:.88;color:var(--ac);font-variant-numeric:tabular-nums}
+.mid{hyphens:none;font-size:clamp(36px,14cqw,78px);line-height:.95;color:var(--ac);overflow-wrap:break-word}
+.p{font-size:clamp(16px,4.7cqw,22px);max-width:34ch}.s{font-size:clamp(13px,3.5cqw,16px)}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw}
+.st div{background:color-mix(in srgb,var(--fg) 13%,var(--bg));border-radius:14px;padding:3cqw 3.6cqw;font-size:clamp(13px,3.8cqw,17px);line-height:1.3}
+.st b{display:block;font-size:clamp(25px,9cqw,44px);line-height:1.05;color:var(--ac);font-variant-numeric:tabular-nums}
+.hb{display:grid;gap:1.5cqh}
+.hb div{display:grid;grid-template-columns:29cqw minmax(0,1fr) auto;gap:2.5cqw;align-items:center;font-size:clamp(13px,3.9cqw,18px)}
+.hb span:first-child,#race span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb b,.vb b{display:block;background:var(--fg)}.hb .hi b,.vb .hi b{background:var(--ac)}
+.hb b{height:clamp(13px,2.8cqh,25px);transform-origin:left}.hb em,.vb em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
+.vb{display:flex;align-items:flex-end;gap:1cqw;height:32cqh}.vb.lo{height:19cqh}
+.vb div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:13px;white-space:nowrap}
+.vb b{width:100%;flex:none;transform-origin:bottom}
+.pill{align-self:flex-start;background:var(--ac);color:var(--bg);font-weight:800;font-size:clamp(14px,4.2cqw,19px);padding:7px 16px;border-radius:99px}
+.btns{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.btn{font:inherit;font-weight:800;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--ac);color:var(--bg);cursor:pointer}.btn.o{background:none;color:var(--fg);box-shadow:inset 0 0 0 2px}
+#story{background:var(--bg);animation:wipe .65s cubic-bezier(.3,.7,.2,1) both}
+@keyframes wipe{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+.quiz{display:grid;gap:1.6cqh}.quiz button{font:inherit;font-weight:800;font-size:clamp(18px,5.6cqw,26px);text-align:left;min-height:56px;padding:8px 20px;border:0;border-radius:14px;background:color-mix(in srgb,var(--fg) 13%,var(--bg));color:var(--fg);cursor:pointer;transition:background-color .25s}
+.quiz .ok{background:var(--ac);color:var(--bg)}.quiz .no{text-decoration:line-through;opacity:.6}
+.chat{display:grid;gap:1.6cqh}.chat div{justify-self:end;background:var(--ac);color:var(--bg);border-radius:20px 20px 4px 20px;padding:9px 16px;font-weight:700;font-size:clamp(16px,5cqw,24px)}.chat small{font-size:14px;font-weight:600;margin-left:8px}
+#race{position:relative;height:50cqh}#race div{position:absolute;left:0;right:0;height:10%;display:grid;grid-template-columns:30cqw minmax(0,1fr) 13cqw;gap:2cqw;align-items:center;font-weight:750;font-size:clamp(14px,4cqw,19px);will-change:transform}#race b{height:100%;transform-origin:left;background:var(--fg)}#race .hi b{background:var(--ac)}#race em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+canvas{flex:1;width:100%;min-height:0;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:2cqw}.tags span{background:var(--fg);color:var(--bg);font-weight:750;font-size:clamp(15px,4.7cqw,22px);padding:1.4cqw 3.4cqw;border-radius:99px;rotate:var(--r)}
+.days{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.3cqw}.days i{aspect-ratio:1;background:var(--ac);border-radius:3px}
+.books{display:grid;gap:1cqh}.books div{display:flex;align-items:flex-end;gap:1px;height:4.2cqh;border-bottom:3px solid var(--fg)}.books i{flex:1}
+.clock{align-self:center;width:min(66cqw,36cqh)}.clock svg{width:100%;display:block}
+.conf{position:absolute!important;inset:0;z-index:0!important;overflow:hidden;pointer-events:none}.conf i{position:absolute;top:-5%;width:2.6cqw;height:4.4cqw;animation:fall 3.2s linear both}
+@keyframes fall{to{transform:translate(var(--sx),112cqh) rotate(900deg)}}
+.pic{align-self:center;width:min(58cqw,34cqh);animation:pop .8s cubic-bezier(.2,1.5,.4,1) both;animation-delay:1.4s}.pic svg{width:100%;display:block}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-14deg)}}
+@container(max-height:680px){#song{width:25cqh!important}}
+.lay{display:flex;gap:1.4cqw}.lay span{flex:1 1 auto;text-align:center;font-size:clamp(12px,3.3cqw,15px);font-weight:750;padding:5px 0;border-radius:6px;background:color-mix(in srgb,var(--fg) 13%,var(--bg));transition:background-color .15s}.lay .on{background:var(--ac);color:var(--bg)}
+#song{position:relative;align-self:center;width:min(76cqw,31cqh);aspect-ratio:1}#song .disc{inset:0;width:100%}#song .disc svg{animation:none}
+.disc{position:absolute;width:var(--w,120cqw);aspect-ratio:1}
+.disc svg{width:100%;height:100%;display:block;animation:rot 90s linear infinite}
+#hint{position:fixed;bottom:7px;font-size:13px;color:#c9aab4}@media(max-width:560px),(max-height:700px){#hint{display:none}}
+.a{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.hb b{animation:gx 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.vb b{animation:gy .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}@keyframes gx{from{transform:scaleX(0)}to{transform:none}}@keyframes gy{from{transform:scaleY(0)}}@keyframes rot{to{transform:rotate(1turn)}}
+.paused #story,.paused *{animation-play-state:paused!important}
+dialog{width:min(100%,900px);max-width:none;height:100%;max-height:none;margin:0 auto;border:0;padding:20px max(4vw,16px);background:var(--pink);color:var(--dark);color-scheme:light;overflow-y:auto}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}dialog h2{font-size:34px;line-height:1.05;margin:0}
+dialog .btn{--ac:var(--dark);--bg:var(--white)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+input,select{font:inherit;height:46px;padding:0 12px;border:2px solid var(--dark);border-radius:0;background:#fff;color:var(--dark)}input{flex:1 1 200px}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+#list li{border-top:1px solid #2a0f1855;padding:11px 0;font-size:15px;overflow-wrap:anywhere}
+#list div{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:750}#list em{display:block;font-style:normal;font-size:14px}
+@media(prefers-reduced-motion:reduce){.conf{display:none}#story,.pic,.a,.hb b,.vb b,.disc svg,#segs .cur i{animation:none}#segs .cur i{transform:none}#phone{transition:none}}
+</style></head><body>
+<main id="phone">
+<div id="segs" aria-hidden="true"></div>
+<div id="top"><span id="pos"></span><button id="pause"></button><button id="prev"><svg viewBox="0 0 24 24"><path d="M16 3 6 12l10 9z"/></svg></button><button id="next"><svg viewBox="0 0 24 24"><path d="m8 3 10 9-10 9z"/></svg></button></div>
+<div id="story"></div>
+</main>
+<div id="hint"></div>
+<dialog id="alle" aria-labelledby="dt"><header><h2 id="dt"></h2><button class="btn" id="zu"></button></header>
+<div class="ctl"><input id="q" type="search"><select id="lang"></select><select id="sort"></select></div><p id="cnt" aria-live="polite"></p><ul id="list"></ul><p class="s" id="how"></p></dialog>
+<script>
+{
+const D=__DATA__,DE=D.lang==='de',L=(de,en)=>DE?de:en,LOC=DE?'de-DE':'en-US',Y=D.year;
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString(LOC),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const at0=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dd=s=>at0(s).toLocaleDateString(LOC,{day:'numeric',month:'short'}),dl=s=>at0(s).toLocaleDateString(LOC,{day:'numeric',month:'long'});
+const mon=(i,k='short')=>new Date(Y,i,1).toLocaleDateString(LOC,{month:k}),wday=(i,k='long')=>new Date(2024,0,i).toLocaleDateString(LOC,{weekday:k}); // 1 Jan 2024 was a Monday
+const hour=h=>DE?h+' Uhr':(h%12||12)+(h<12?' AM':' PM');
+const big=n=>n>=1e9?(n/1e9).toLocaleString(LOC,{maximumFractionDigits:1})+L(' Milliarden',' billion'):n>=1e6?Math.round(n/1e6).toLocaleString(LOC)+L(n<1.5e6?' Million':' Millionen',' million'):f(n);
+const pl=(n,a,b)=>n===1?a:b,commits=n=>`${f(n)} ${pl(n,L('Commit','commit'),L('Commits','commits'))}`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// The record: one ray per day, square root scale so normal days stay visible next to the record day
+const max=Math.max(...Object.values(D.days)),pt=(a,r)=>[(250+r*Math.sin(a)).toFixed(1),(250-r*Math.cos(a)).toFixed(1)];
+let rays='';const N0=Math.round((new Date(Y+1,0,1)-new Date(Y,0,1))/864e5);
+for(let i=0;i<N0;i++){const k=iso(new Date(Y,0,1+i)),n=D.days[k]||0,a=(i+.5)/N0*2*Math.PI,[x,y]=pt(a,84),[u,v]=pt(a,n?88+150*Math.sqrt(n/max):86);
+ rays+=`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${n===max?'#ffd84a':n?'#ffc9d6':'#7a4a58'}" stroke-width="${n===max?4:2}"/>`}
+const disc=(pos,w='120cqw')=>`<div class="disc" style="${pos};--w:${w}"><svg viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="249" fill="#1b080e"/>${[120,160,200].map(r=>`<circle cx="250" cy="250" r="${r}" fill="none" stroke="#fff" stroke-opacity=".12"/>`).join('')}${rays}<circle cx="250" cy="250" r="72" fill="#ffd84a"/><text x="250" y="230" text-anchor="middle" font-size="32" font-weight="850" fill="#2a0f18">${Y}</text><circle cx="250" cy="250" r="7" fill="#1b080e"/></svg></div>`;
+const num=(n,d=200)=>`<span data-n="${n}" data-d="${d}">${f(n)}</span>`;
+const A=(c,d,h,t='p')=>`<${t} class="${c} a" style="--d:${d}s">${h}</${t}>`,F='<div class="fill"></div>';
+const st=(d,...a)=>`<div class="st a" style="--d:${d}s">${a.map(([n,t])=>`<div><b>${typeof n==='number'?num(n,d*1000):n}</b>${t}</div>`).join('')}</div>`;
+const hb=(a,d=.6,suf='')=>{const m=Math.max(...a.map(x=>x[1]));return`<div class="hb">${a.map(([l,n],i)=>`<div class="a${i?'':' hi'}" style="--d:${(d+i*.13).toFixed(2)}s"><span>${esc(l)}</span><span><b style="width:${(n/m*100).toFixed(1)}%;--d:${(d+i*.13).toFixed(2)}s"></b></span><em>${f(n)}${suf}</em></div>`).join('')}</div>`};
+const vb=(a,lab,d=.5,vals,lo)=>{const m=Math.max(...a);return`<div class="vb${lo?' lo':''}">${a.map((n,i)=>`<div class="${n===m?'hi':''}">${vals?`<em>${f(n)}</em>`:''}<b style="height:${(n/m*(lo?80:74)).toFixed(1)}%;--d:${(d+i*.05).toFixed(2)}s"></b><span>${lab(i)||'&nbsp;'}</span></div>`).join('')}</div>`};
+const h6=i=>i%6?'':String(i);
+const confetti=(d=1.7)=>`<div class="conf">${Array.from({length:44},(_,i)=>`<i style="left:${(i*37)%100}%;background:var(${['--yel','--pink','--tom','--white'][i%4]});--sx:${(i*53)%60-30}cqw;animation-delay:${(d+(i*29%100)/90).toFixed(2)}s"></i>`).join('')}</div>`;
+const PIC={year:'<path d="M58 34H26c0 36 14 54 40 56M142 34h32c0 36-14 54-40 56" fill="none" stroke="#ffd84a" stroke-width="12"/><path d="M52 18h96v44c0 38-20 58-48 58s-48-20-48-58z" fill="#ffd84a"/><path d="M112 18h36v44c0 38-20 58-48 58 14-10 20-50 12-102z" fill="#2a0f18" opacity=".16"/><path d="M90 118h20v34H90z" fill="#e8412a"/><path d="M58 150h84v30H58z" fill="#ffc9d6"/>',
+new:'<path d="M72 128c-26 8-34 28-36 52 24-2 44-10 52-36z" fill="#ffd84a"/><path d="M58 96 24 108l24-40 32-4zM104 142l-12 34 40-24 4-32z" fill="#8c1238"/><path d="M184 16C132 14 82 48 62 108l30 30C152 118 186 68 184 16z" fill="#fff6f2"/><path d="M184 16C186 68 152 118 92 138l-14-14C132 104 168 66 184 16z" fill="#2a0f18" opacity=".14"/><circle cx="130" cy="70" r="17" fill="#e8412a"/><circle cx="130" cy="70" r="8" fill="#2a0f18"/>',
+ever:'<path d="M100 128V62" stroke="#2a0f18" stroke-width="9"/><path d="M100 96C48 98 28 72 26 40c42-4 72 14 74 56z" fill="#ffd84a"/><path d="M100 78c0-40 26-62 72-60 2 38-24 62-72 60z" fill="#ffc9d6"/><path d="M46 122h108v20H46z" fill="#e8412a"/><path d="M54 142h92l-12 46H66z" fill="#c4331f"/>',
+weekend:'<g fill="#ffd84a"><circle cx="100" cy="84" r="42"/><path d="M94 10h12v22H94z" transform="rotate(0 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(45 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(90 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(135 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(180 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(225 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(270 100 84)"/><path d="M94 10h12v22H94z" transform="rotate(315 100 84)"/></g><path d="M0 150q25-16 50 0t50 0 50 0 50 0v44H0z" fill="#fff6f2"/><path d="M0 170q25-14 50 0t50 0 50 0 50 0v24H0z" fill="#ffc9d6"/>',
+night:'<circle cx="150" cy="44" r="27" fill="#ffd84a"/><circle cx="138" cy="37" r="24" fill="#2a0f18"/><path d="M36 74h128q8 0 8 8v72H28V82q0-8 8-8z" fill="#ffc9d6"/><rect x="38" y="84" width="124" height="62" fill="#1b080e"/><path d="M8 154h184l-10 16H18z" fill="#fff6f2"/><circle cx="78" cy="113" r="16" fill="#fff6f2"/><circle cx="122" cy="113" r="16" fill="#fff6f2"/><circle cx="82" cy="115" r="7" fill="#e8412a"/><circle cx="126" cy="115" r="7" fill="#e8412a"/>',
+sprint:'<path d="M68 8h64l8 48H60zM60 144h80l-8 48H68z" fill="#ffc9d6"/><circle cx="100" cy="100" r="60" fill="#2a0f18"/><circle cx="100" cy="100" r="49" fill="#1b080e"/><rect x="159" y="90" width="12" height="20" rx="4" fill="#2a0f18"/><path d="M100 100V66M100 100l23 15" stroke="#ffd84a" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#fff6f2"/>'};
+const quiz=(c,k,q,o,ok,t)=>({c,s:0,h:()=>A('k',0,k)+A('',.15,q,'h2')+F+`<div class="quiz a" style="--d:.5s">${o.map(x=>`<button>${x}</button>`).join('')}</div><p class="p" id="sol" aria-live="polite" style="min-height:17cqh"></p>`+F,
+ on:()=>{const b=[...story.querySelectorAll('.quiz button')];b.forEach((x,i)=>x.onclick=()=>{if(b[0].disabled)return;b.forEach((y,j)=>{y.disabled=true;y.className=j===ok?'ok':j===i?'no':''});$('sol').innerHTML=`<b>${i===ok?L('Richtig!','Correct!'):L('Leider nein.','Not quite.')}</b> ${t}`;if(i===ok)story.insertAdjacentHTML('beforeend',confetti(0))})}});
+let tick=0,stop=null;
+// Dot field: every dot is a commit; above 20,000 a dot stands for several
+const PER=Math.ceil(D.total/20000);
+const dots=hot0=>()=>{const hot=Math.ceil(hot0/PER);const c=story.querySelector('canvas'),k=Math.min(2,devicePixelRatio||1),w=c.width=c.clientWidth*k,h=c.height=c.clientHeight*k,n=Math.ceil(D.total/PER),g=c.getContext('2d'),s=Math.sqrt(w*h/n);let q=Math.ceil(w/s);while(Math.ceil(n/q)*w/q>h)q++;
+ const z=w/q,cs=getComputedStyle(phone),fg=cs.color,ac=getComputedStyle(story.querySelector('.big')).color,rad=z*.36;let i=0,el=0,last=performance.now();
+ const step=now=>{if(!paused)el+=now-last;last=now;const to=calm?n:Math.min(n,Math.floor(n*Math.max(0,el-300)/2200));for(;i<to;i++){g.fillStyle=i<hot?ac:fg;g.globalAlpha=hot&&i>=hot?.22:1;g.fillRect((i%q)*z+z/2-rad,Math.floor(i/q)*z+z/2-rad,2*rad,2*rad)}if(i<n)tick=requestAnimationFrame(step)};tick=requestAnimationFrame(step)};
+const race=()=>{const box=$('race'),R=D.race,W=R.weeks.length-1,el=R.names.map((n,i)=>{const d=document.createElement('div');d.innerHTML=`<span>${esc(n)}</span><b></b><em></em>`;d.style.transform='translateY(900%)';box.append(d);return{d,b:d.children[1],e:d.querySelector('em'),v:R.cum[i],y:9}});
+ let el0=0,last=performance.now();const D0=11500;
+ const step=now=>{const dt=now-last;last=now;if(!paused)el0+=dt;const p=calm?1:Math.min(1,Math.max(0,el0-500)/D0),w=p*W,a=Math.min(W-1,Math.floor(w)),u=w-a;
+  for(const x of el)x.n=x.v[a]+(x.v[a+1]-x.v[a])*u;
+  const o=[...el].sort((x,y)=>y.n-x.n),m=Math.max(1,o[0].n);
+  o.forEach((x,i)=>{const z=i<7&&x.n>.5?i:9;x.y+=(z-x.y)*(calm?1:Math.min(1,dt/160));x.d.style.transform=`translateY(${x.y*142}%)`;x.d.style.opacity=x.y>7?0:1;x.b.style.transform=`scaleX(${Math.max(.004,x.n/m)})`;x.e.textContent=f(Math.round(x.n));x.d.className=i?'':'hi'});
+  $('when').textContent=dd(R.weeks[Math.round(w)]);
+  if(p<1||o.some((x,i)=>Math.abs(x.y-(i<7&&x.n>.5?i:9))>.01))tick=requestAnimationFrame(step)};
+ tick=requestAnimationFrame(step)};
+// Song: one day = one sixteenth note at 112 BPM, 16 days = one bar. Busy bars add tracks, busy days add accents
+const LAY=[L('Melodie','Melody'),'Kick','Clap','Hi-Hats','Synths','Lead'];
+const song=()=>{const days=[];const K=Object.keys(D.days).sort();for(let d=at0(K[0]),z=at0(K[K.length-1]);d<=z;d.setDate(d.getDate()+1))days.push([Math.round((new Date(d)-new Date(Y,0,1))/864e5),iso(d)]);
+ const cnt=days.map(([,k])=>D.days[k]||0),bars=Math.ceil(days.length/16),END=bars*16,dur=60/112/4;
+ const es=Array.from({length:bars},(_,b)=>{const a=cnt.slice(b*16,b*16+16);return a.reduce((x,y)=>x+y,0)*16/a.length}),so=[...es].sort((x,y)=>x-y);
+ // Rank instead of fixed limits, so a quiet year grooves as well as a busy one
+ const lev=es.map(e=>e?Math.min(5,Math.floor(so.filter(x=>x<e).length/Math.max(1,bars-1)*5.99)):0);
+ const act=cnt.filter(x=>x).sort((x,y)=>x-y),hi=Math.max(3,act[Math.floor(act.length*.8)]),top=Math.max(5,act[Math.floor(act.length*.95)]);
+ const btn=$('play'),RAY=story.querySelectorAll('#song line'),lay=[...story.querySelectorAll('.lay span')],plate=$('song');let ac=null,T=0,iv=0;
+ const end=()=>{cancelAnimationFrame(T);clearInterval(iv);if(ac){ac.close();ac=null}RAY.forEach(x=>x.style.opacity='');lay.forEach(x=>x.className='');plate.style.transform='';btn.textContent=L('Abspielen','Play')};
+ stop=end;
+ btn.onclick=()=>{if(ac)return end();const AC=self.AudioContext||self.webkitAudioContext;if(!AC){$('when').textContent=L('Dein Browser kann hier keinen Ton abspielen.','Your browser cannot play sound here.');return}
+  ac=new AC();ac.resume?.();const t0=ac.currentTime+.2,G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
+  const lim=ac.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.12;lim.connect(G(.6,ac.destination));
+  const drum=G(.9,lim),duck=G(1,lim),mel=G(.8,duck),echo=ac.createDelay(1),fb=G(.34,echo);echo.delayTime.value=dur*3;echo.connect(fb);echo.connect(G(.5,duck));
+  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;
+  const eco=q=>{for(const k of['frequency','detune','Q','gain'])try{q[k].automationRate='k-rate'}catch{}}; // per block instead of per sample, far cheaper on phones
+  const hz=m=>440*2**((m-69)/12),env=(t,a,g,l,to)=>{const v=ac.createGain();v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0005,t+l);v.connect(to);return v};
+  const osc=(ty,m,t,l,g,to,o={})=>{const x=ac.createOscillator();x.type=ty;x.frequency.value=hz(m);x.detune.value=o.det||0;let v=env(t,o.a||.006,g,l,to);if(o.echo)v.connect(echo);if(o.lp){const q=ac.createBiquadFilter();q.type='lowpass';eco(q);q.Q.value=o.q||1;q.frequency.setValueAtTime(o.lp,t);q.frequency.exponentialRampToValueAtTime(o.lp2||o.lp,t+l);q.connect(v);v=q}x.connect(v);x.start(t);x.stop(t+l+.02)};
+  const noise=(t,l,g,ty,fq,o={})=>{const x=ac.createBufferSource(),q=ac.createBiquadFilter();x.buffer=nb;x.loop=true;q.type=ty;eco(q);q.Q.value=o.q||.7;q.frequency.setValueAtTime(fq,t);if(o.f2)q.frequency.exponentialRampToValueAtTime(o.f2,t+l);x.connect(q);q.connect(env(t,o.a||.001,g,l,drum));x.start(t,Math.random()*.8);x.stop(t+l+.02)};
+  const kick=(t,g=1)=>{const x=ac.createOscillator();x.frequency.setValueAtTime(165,t);x.frequency.exponentialRampToValueAtTime(46,t+.09);x.connect(env(t,.002,g,.3,drum));x.start(t);x.stop(t+.32);noise(t,.012,.25*g,'highpass',2500);
+   duck.gain.setValueAtTime(.42,t);duck.gain.linearRampToValueAtTime(1,t+dur*2.6)};
+  const clap=(t,g=.5)=>{for(const d of[0,.011,.023])noise(t+d,.05,g*.7,'bandpass',1700,{q:1.1});noise(t+.03,.17,g,'bandpass',1500,{q:.8});osc('triangle',55,t,.09,g*.45,drum)};
+  const crash=(t,g=.28)=>noise(t,1.5,g,'highpass',4200);
+  const CH=[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]],SC=[0,3,5,7,10];
+  const play=s=>{const t=t0+s*dur,b=s>>4,p=s%16;
+   if(s===END){kick(t);crash(t,.4);for(const m of[33,45,57,60,64,69,72,76])osc('sawtooth',m,t,2.6,.07,lim,{lp:4200,lp2:300,det:m%2?6:-6});return}
+   const v=lev[b],nx=lev[b+1]??5,up=b+1<bars?nx>v:true,n=cnt[s]||0,out=s>=days.length,[ro,ch]=CH[b%4],lift=b%4===3&&p>=12;
+   // Drums
+   if(v===0?p===0:v===1?p%8===0||p===14&&b%2:p%4===0||v>=3&&(b%2?p===10:p===7)||v>=4&&p===14&&b%2)if(!(up&&p>=13))kick(t,p%4?.6:1);
+   if(v>=2&&(p===4||p===12))clap(t);else if(v===1&&p===12)clap(t,.22);
+   if(v>=3&&(b%2?p===15:p===9))clap(t,.13);
+   if(v>=3||v>=1&&p%2===0){const op=v>=2&&p%4===2;noise(t+(p%2?dur*.14:0),op?.16:.04,op?.17:p%4?.1:.07,'highpass',op?7000:8800)}
+   if(v===0&&p%4===2)noise(t,.03,.07,'highpass',9000);
+   if(v>=4&&[3,6,11,14].includes(p))osc('triangle',b%2?86:81,t,.05,.1,drum);
+   // Transition: roll and riser before each step up, otherwise a small roll every four bars
+   if(up&&p>=8)noise(t,.06,.05+.028*(p-8),'bandpass',1400+p*130,{q:.9});else if(lift&&v>=2)noise(t,.06,.1+.04*(p-12),'bandpass',1900);
+   if(up&&p===0)noise(t,dur*16,.13,'bandpass',300,{a:dur*15,f2:7500,q:1.5});
+   if(p===0&&b&&v>lev[b-1])crash(t);
+   // Bass
+   const bp=[[0,8],[0,6,8,14],[0,3,6,8,11,14],[0,2,3,6,8,10,11,14],[0,2,3,6,7,10,11,14],[0,1,3,4,6,7,9,10,12,14,15]][v];
+   if(bp.includes(p)){const m=ro-12+(v>=3&&(p===3||p===11)?12:v>=2&&p===14?7:0);osc('sine',m,t,v?.26:.7,.42,duck);if(v)osc('sawtooth',m,t,.22,.13,duck,{lp:260+v*330,lp2:130,q:5})}
+   // Chords: pad first, chopped later
+   if(p===0&&v<3)for(const m of ch)for(const e of[-7,7])osc('sawtooth',m,t,dur*17,.022+.007*v,duck,{a:.12,lp:500+v*450,lp2:350,det:e});
+   if(v>=3&&(b%2?[0,3,6,10,13]:[2,5,8,11,14]).includes(p))for(const m of ch)for(const e of[-9,9])osc('sawtooth',m+(v>=4?12:0),t,.2,.045,duck,{lp:v>=4?4200:2400,lp2:500,det:e,echo:1});
+   if(v>=4)osc('square',ch[[0,1,2,1][s%4]]+(s%8>3?24:12),t,.1,.03,mel,{lp:3600,echo:1});
+   if(v>=5&&p%2===0){const m=[69,72,76,79,76,72,74,71][(p/2+b*3)%8]+12;for(const e of[-14,0,14])osc('sawtooth',m,t,.3,.035,mel,{lp:6500,lp2:1200,det:e,echo:1})}
+   if(v>=5&&p%4===2)noise(t,.32,.07,'highpass',6000);
+   // Melody from the daily numbers
+   if(n&&!out){const x=Math.sqrt(n/max),st=Math.round(x*11),m=57+12*Math.floor(st/5)+SC[st%5],g=.1+.14*x;osc(v>=2?'square':'triangle',m,t,.24+.2*x,v>=2?g*.6:g*1.3,mel,{lp:1500+5000*x,lp2:900,echo:1});osc('triangle',m+12,t,.2,g*.4,mel,{echo:1});
+    if(n>=hi)for(const e of[7,12])osc('sawtooth',m+e,t,.3,.05,mel,{lp:3500,lp2:700,echo:1});
+    if(n>=top){crash(t,.2);for(const e of ch)osc('sawtooth',e+12,t,.5,.07,mel,{lp:6000,lp2:500,echo:1})}
+    if(n===max){kick(t);crash(t,.4);osc('sine',33,t,1.3,.5,lim)}}};
+  let nxt=0;const feed=()=>{while(ac&&nxt<=END&&t0+nxt*dur<ac.currentTime+.7)play(nxt++)};feed();iv=setInterval(feed,120);
+  btn.textContent=L('Stopp','Stop');RAY.forEach(x=>x.style.opacity=.22);let sum=0,p=-1;
+  const fr=()=>{if(!ac)return;const q=(ac.currentTime-t0)/dur,i=Math.floor(q);while(p<Math.min(i,days.length-1)){p++;RAY[days[p][0]].style.opacity=1;sum+=cnt[p]}
+   if(p>=0){$('when').textContent=`${dd(days[p][1])}: ${commits(sum)}`;const v=i>=END?6:lev[Math.min(bars-1,Math.max(0,i>>4))];lay.forEach((x,k)=>x.className=k<=v?'on':'');if(!calm&&i<END)plate.style.transform=`scale(${(1+(.012+.012*v)*Math.max(0,1-(q%4)/2.2)).toFixed(4)})`}
+   if(q>END+20)return end();T=requestAnimationFrame(fr)};fr()}};
+const C={dark:['--dark','--white','--yel'],tom:['--tom','--dark','--white'],pink:['--pink','--dark','--wine'],yel:['--yel','--dark','--wine'],wine:['--wine','--white','--yel']};
+const AW={
+year:a=>[L('Projekt des Jahres','Project of the year'),L(`${commits(a.n)} in ${a.m} ${pl(a.m,'Monat','Monaten')}. Mehr als in jedem anderen Projekt.`,`${commits(a.n)} across ${a.m} ${pl(a.m,'month','months')}. More than any other project.`)],
+new:a=>[L('Durchstarter','Breakthrough act'),L(`Neu seit dem ${dl(a.d)} und schon ${commits(a.n)}.`,`New since ${dl(a.d)} and already at ${commits(a.n)}.`)],
+ever:a=>[L('Dauerbrenner','Evergreen'),L(`In ${a.m} Monaten des Jahres aktiv.`,`Active in ${a.m} months of the year.`)],
+night:a=>[L('Nachteule','Night owl'),L(`${a.n} % der Commits kamen zwischen 0 und 5 Uhr.`,`${a.n}% of its commits landed between midnight and 5 AM.`)],
+weekend:a=>[L('Wochenendprojekt','Weekend project'),L(`${a.n} % der Commits kamen samstags oder sonntags.`,`${a.n}% of its commits landed on a Saturday or Sunday.`)],
+sprint:a=>[L('Sprinter','Sprinter'),L(`${commits(a.n)} an einem einzigen Tag, dem ${dl(a.d)}.`,`${commits(a.n)} in a single day, ${dl(a.d)}.`)]};
+const order=['dark','yel','pink','wine','dark','tom'],G=D.gh,K=D.claude||{},S=[],add=(ok,c)=>{if(ok)S.push(c())};
+const name=(n,s=1)=>`style="--d:1.8s;font-size:clamp(26px,${Math.min(14,130/Math.max(6,n.length)).toFixed(1)}cqw,78px)"`;
+const quizDay=()=>{const b=D.week.indexOf(Math.max(...D.week)),o=[b,(b+2)%7,(b+5)%7].sort((x,y)=>x-y);return quiz('pink',L('Rate mal','Take a guess'),L('An welchem Wochentag machst du die meisten Commits?','Which weekday gets most of your commits?'),o.map(i=>wday(i+1)),o.indexOf(b),L(`${wday(b+1)}: ${commits(D.week[b])} im Jahr.`,`${wday(b+1)}: ${commits(D.week[b])} this year.`))};
+const quizThx=()=>{const v=K.thanks,o=[v,v+14+v%9,v*3+61].sort((x,y)=>(x*7)%10-(y*7)%10||x-y);return quiz('yel',L('Rate mal','Take a guess'),L('In wie vielen Eingaben hast du dich bei Claude bedankt?','In how many prompts did you thank Claude?'),o.map(f),o.indexOf(v),L(`„Bitte“ steht in ${f(K.please)}.`,`“Please” shows up in ${f(K.please)}.`))};
+const sum5=a=>a.slice(0,5).reduce((x,y)=>x+y,0),first=D.months.findIndex(x=>x),last=at0(D.until).getMonth(),ms=D.months.slice(first,last+1),bm=D.months.indexOf(Math.max(...D.months)),we=D.week[5]+D.week[6],span=Object.keys(D.days).sort();
+const range=(a,b)=>L(`${dl(a)} bis ${dl(b)}`,`${dl(a)} to ${dl(b)}`);
+add(1,()=>({c:'tom',s:0,h:()=>disc('left:-14cqw;top:max(58cqh,calc(96px + 78cqw))','128cqw')+A('k',0,L('Dein Jahr in Code','Your year in code'))+(D.name?`<h1 class="a" style="--d:.15s;font-size:clamp(34px,${Math.min(19,150/Math.max(5,...D.name.split(' ').map(x=>x.length))).toFixed(1)}cqw,100px)">${esc(D.name)} ${Y}</h1>`:A('',.15,L(`Mein Jahr ${Y}`,`My year ${Y}`),'h1'))+A('p',.4,`<b>${L('Tippen zum Starten','Tap to start')}</b>`)}));
+add(1,()=>({c:'dark',s:8,on:dots(0),h:()=>A('k',0,L(`${Y} kamen zusammen`,`In ${Y} you made`))+A('big',.2,num(D.total))+A('',.4,pl(D.total,'Commit','Commits'),'h2')+A('p',.7,PER>1?L(`Ein Punkt steht für ${PER} Commits.`,`Each dot stands for ${PER} commits.`):L('Jeder Punkt ist einer.','Every dot is one of them.'))+'<canvas aria-hidden="true"></canvas>'+st(1.2,[D.projects.length,pl(D.projects.length,L('Projekt','project'),L('Projekte','projects'))],[D.active,L('Tage mit Commits','days with commits')])}));
+add(G&&G.contrib>0&&G.contrib<D.total*.5,()=>({c:'pink',s:8,on:dots(G.contrib),h:()=>A('k',0,L('Und was zählt GitHub?','And what does GitHub count?'))+A('',.15,L('Nur einen kleinen Teil davon','Only a small part of it'),'h2')+A('big',.7,num(G.contrib,700))+A('p',.9,L('Beiträge, hier in Farbe.','contributions, shown in colour.'))+'<canvas aria-hidden="true"></canvas>'+A('p',1.6,L(`${f(G.priv)} deiner ${f(G.repos)} Repos sind privat.`,`${f(G.priv)} of your ${f(G.repos)} repos are private.`))}));
+add(G&&G.issues+G.prs>=5,()=>{const pr=G.prs>G.issues;return{c:'yel',s:7,h:()=>disc('right:-34cqw;top:max(76px,9cqh)','84cqw')+F+A('k',0,L('Auf GitHub angelegt','Opened on GitHub'))+A('big',.2,num(pr?G.prs:G.issues))+A('',.4,pr?'Pull Requests':'Issues','h2')+st(1.1,[G.merged,L('Pull Requests gemergt','pull requests merged')],pr?[G.issues,L('Issues angelegt','issues opened')]:[G.closed,L('deiner Issues geschlossen','of your issues closed')])}});
+add(ms.length>=3,()=>({c:'wine',s:7.5,h:()=>A('k',0,L('Dein stärkster Monat','Your biggest month'))+A('mid',.2,mon(bm,'long'))+A('',.4,commits(D.months[bm]),'h2')+F+vb(ms,i=>ms.length>8?mon(i+first,'narrow'):mon(i+first),.5,ms.length<=8)}));
+add(span.length>1&&at0(span[span.length-1])-at0(span[0])>=32*864e5,()=>({c:'dark',s:0,on:song,h:()=>A('k',0,L('Seite A, Titel 1','Side A, track 1'))+A('',.15,L('So klingt dein Jahr','This is how your year sounds'),'h2')+A('p',.4,L('Jeder Tag ist ein Ton. Je mehr Commits, desto fetter der Beat.','Every day is a note. More commits, bigger beat.'))+F+`<div id="song">${disc('','100%')}</div>`+F+`<div class="lay" aria-hidden="true">${LAY.map(x=>`<span>${x}</span>`).join('')}</div><p class="p" id="when" style="min-height:1.4em">${L('Mit Ton anhören','Turn your sound on')}</p><div class="btns"><button class="btn" id="play">${L('Abspielen','Play')}</button></div>`}));
+add(D.rec.n>=5,()=>({c:'tom',s:7.5,h:()=>A('k',0,L('Der verrückteste Tag','Your wildest day'))+F+A('mid',.2,dl(D.rec.d))+A('',.5,L(`${num(D.rec.n,500)} Commits an einem einzigen Tag`,`${num(D.rec.n,500)} commits in a single day`),'h2')+F+st(1.2,[D.rec.hn,L(`davon allein ab ${hour(D.rec.h)}, in nur einer Stunde`,`of them in the hour after ${hour(D.rec.h)}`)],[at0(D.rec.d).toLocaleDateString(LOC,{weekday:'short'}),L('war der Wochentag','was the weekday')])}));
+add(D.streak.n>=3,()=>({c:'dark',s:7,h:()=>A('k',0,L('Deine längste Serie','Your longest streak'))+A('big',.2,num(D.streak.n))+A('',.4,L('Tage am Stück mit Commit','days in a row with a commit'),'h2')+A('p',.8,L(`Los ging es am ${dl(D.streak.d)}.`,`It began on ${dl(D.streak.d)}.`)+(D.streak.live?L(' Und sie läuft noch.',' And it is still going.'):''))+F+`<div class="days" aria-hidden="true" style="--n:${D.streak.n<=70?10:Math.ceil(Math.sqrt(D.streak.n*1.7))}">${Array.from({length:D.streak.n},(_,i)=>`<i class="a" style="--d:${(.8+i*1.7/D.streak.n).toFixed(2)}s"></i>`).join('')}</div>`}));
+add(D.total>=50,quizDay);
+add(D.total>=50,()=>({c:'yel',s:7,h:()=>A('k',0,L('Und am Wochenende?','And on weekends?'))+A('',.15,`${num(we,150)} ${pl(we,L('Commit','commit'),L('Commits','commits'))} ${L('an Samstagen und Sonntagen','on Saturdays and Sundays')}`,'h2')+F+vb(D.week,i=>wday(i+1,'short'),.6,1)}));
+add(D.born,()=>({c:'tom',s:7.5,h:()=>A('k',0,dl(D.born.d))+A('big',.2,num(D.born.names.length))+A('',.4,L('neue Projekte an einem einzigen Tag','new projects in a single day'),'h2')+`<div class="tags">${D.born.names.slice(0,10).map((n,i)=>`<span class="a" style="--d:${(.9+i*.12).toFixed(2)}s;--r:${[-3,2,-1,3,-2][i%5]}deg">${esc(n)}</span>`).join('')}</div>`+F}));
+add(D.langs.length>=2,()=>({c:'wine',s:7.5,h:()=>A('k',0,L('Deine Sprachen','Your languages'))+A('',.15,L(`${esc(D.langs[0][0])} liegt vorn`,`${esc(D.langs[0][0])} takes the lead`),'h2')+F+hb(D.langs)+F+A('s',1.8,L('Projekte nach Hauptsprache.','Projects by main language.'))}));
+add(K.out>=1e4,()=>{const n=Math.round(K.out/18e4),b=Math.min(300,n),t=n>300?3:Math.ceil(b/100);return{c:'dark',s:8,h:()=>A('k',0,L('Du und Claude','You and Claude'))+`<p class="mid a" style="--d:.2s;font-size:clamp(34px,13cqw,72px)">${big(K.out)}</p>`+A('',.4,L('Tokens hat Claude für dich geschrieben','tokens written for you by Claude'),'h2')+A('p',.7,L(`Verarbeitet: ${big(K.total)}, davon ${K.cache} % aus dem Cache.`,`Processed: ${big(K.total)}, ${K.cache}% of it from cache.`))+F+(b>=5?`<div class="books a" style="--d:.9s" aria-hidden="true">${Array.from({length:t},(_,a)=>`<div>${Array.from({length:Math.min(100,b-a*100)},(_,i)=>`<i style="height:${62+(i*31+a*17)%38}%;max-width:5cqw;background:var(${['--yel','--pink','--tom','--white','--wine'][(i*7+a*3+(i%4))%5]})"></i>`).join('')}</div>`).join('')}</div>`+A('s',1.1,L(`Grob ${f(n)} Romane, bei rund 180.000 Tokens pro Buch.`,`Roughly ${f(n)} novels, at about 180,000 tokens per book.`)):'')+(K.prompts&&K.tools?st(1.3,[K.prompts,L('Eingaben von dir','prompts from you')],[K.tools,L('Werkzeugaufrufe','tool calls')]):'')}});
+add(K.prompts>=50,quizThx);
+add(K.msgs&&K.msgs.length,()=>{const[m,...o]=K.msgs;return{c:'wine',s:8,h:()=>A('k',0,L('Deine Nachricht des Jahres','Your message of the year'))+`<p class="big a" style="--d:.2s;font-size:clamp(30px,${Math.min(21,150/(m[0].length+2)).toFixed(1)}cqw,120px)">${L('„','“')}${esc(m[0])}${L('“','”')}</p>`+A('p',.5,L(`${f(m[1])}-mal, genau so.`,`${f(m[1])} times, word for word.`))+F+(o.length?A('k',1,L('Auch oft gehört','Also heard a lot'))+`<div class="chat">${o.map(([t,n],i)=>`<div class="a" style="--d:${1.2+i*.35}s">${esc(t)}<small>${f(n)}×</small></div>`).join('')}</div>`+F:'')}});
+add(K.models&&K.models.length,()=>({c:'tom',s:7,h:()=>A('k',0,L('Dein Lieblingsmodell','Your favourite model'))+A('mid',.2,esc(K.models[0][0]))+F+hb(K.models,.6,L(' %','%'))+F+A('s',1.6,L('Anteil an den geschriebenen Tokens.','Share of the tokens written.'))}));
+add(K.hp&&sum5(K.hc)>=5&&sum5(K.hc)>=2*sum5(K.hp),()=>({c:'yel',s:8.5,h:()=>A('k',0,L('Zwischen 0 und 5 Uhr','Between midnight and 5 AM'))+A('',.15,L('Nachts bauen deine Agenten weiter','At night your agents keep building'),'h2')+st(.6,[sum5(K.hp),L('Eingaben von dir','prompts from you')],[sum5(K.hc),L('Commits','commits')])+F+A('p',1,`<b>${L('Deine Eingaben je Stunde','Your prompts per hour')}</b>`)+vb(K.hp,h6,1,0,1)+A('p',1.4,`<b>${L('Commits je Stunde','Commits per hour')}</b>`)+vb(K.hc,h6,1.4,0,1)+A('s',2,L(`Seit dem ${dl(K.since)}, jede Reihe mit eigener Skala.`,`Since ${dl(K.since)}, each row has its own scale.`))}));
+add(K.hp,()=>({c:'pink',s:7,h:()=>A('k',0,'Prime Time')+`<p class="big a" style="--d:.2s;font-size:clamp(50px,${DE?27:24}cqw,150px)">${hour(K.peak)}</p>`+A('',.5,L('Da schreibst du Claude am meisten','That is when you talk to Claude most'),'h2')+F+`<div class="clock a" style="--d:.7s"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#2a0f18"/><circle cx="100" cy="100" r="86" fill="#fff6f2"/>${Array.from({length:12},(_,i)=>`<path d="M100 20v${i%3?9:17}" stroke="#2a0f18" stroke-width="${i%3?4:7}" transform="rotate(${i*30} 100 100)"/>`).join('')}<path d="M100 100V40" stroke="#2a0f18" stroke-width="7" stroke-linecap="round"/><path d="M100 100V58" stroke="#e8412a" stroke-width="11" stroke-linecap="round" transform="rotate(${K.peak%12*30} 100 100)"/><circle cx="100" cy="100" r="8" fill="#2a0f18"/></svg></div>`+F+A('p',1.2,L(`Dein aktivster Tag mit Claude: ${wday(K.day)}.`,`Your most active day with Claude: ${wday(K.day)}.`))}));
+add(D.race.names.length>=3&&D.race.weeks.length>3,()=>({c:'dark',s:15,on:race,h:()=>A('k',0,L('Das große Projekt-Rennen','The great project race'))+`<p class="mid" id="when">${dd(D.race.weeks[0])}</p>`+F+`<div id="race" role="img" aria-label="${L('Wettlauf der Projekte nach Commits. Am Ende führt','Projects racing by commits. The winner is')} ${esc(D.top[0][0])}"></div>`+F+A('s',.3,L('Summe der Commits je Projekt','Running total of commits per project'))}));
+add(D.awards.length>=2,()=>({c:'tom',s:4.5,h:()=>disc('left:-10cqw;bottom:-46cqw')+A('k',0,L('Und jetzt','And now'))+A('',.2,L(`Die Awards ${Y}`,`The ${Y} awards`),'h1')}));
+D.awards.forEach((a,i)=>add(1,()=>{const[t,d]=AW[a.k](a);return{c:a.k==='ever'?'wine':order[i%6]==='yel'&&a.k==='weekend'?'tom':order[i%6],s:8,h:()=>A('pill',0,L(`Award ${i+1} von ${D.awards.length}`,`Award ${i+1} of ${D.awards.length}`))+A('',.15,t,'h2')+F+A('p',.7,L('Und der Award geht an …','And the award goes to …'))+`<div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true">${PIC[a.k]}</svg></div>`+`<p class="mid a" ${name(a.name)}>${esc(a.name)}</p>`+A('p',2.3,d)+F+confetti()}}));
+add(1,()=>({c:'yel',s:0,h:()=>disc('right:-46cqw;bottom:-52cqw','96cqw')+A('k',0,L('Dein Jahr in Zahlen','Your year in numbers'))+A('',.15,L(`Das war ${Y}`,`That was ${Y}`),'h2')+F+st(.4,[D.total,pl(D.total,'Commit','Commits')],[D.projects.length,L('Projekte','projects')],[D.streak.n,L('Tage längste Serie','day streak')],[D.rec.n,L('am Rekordtag','on the record day')],...(K.prompts?[[K.prompts,L('Eingaben an Claude','prompts to Claude')]]:[]),...(G&&G.merged?[[G.merged,L('gemergte Pull Requests','merged pull requests')]]:[]))+F+`<div class="btns a" style="--d:.8s"><button class="btn" id="open">${L('Alle Projekte ansehen','See all projects')}</button><button class="btn o" id="again">${L('Nochmal','Again')}</button></div>`}));
+const phone=$('phone'),story=$('story'),dlg=$('alle');let at=0,paused=false,raf=0;
+$('segs').innerHTML=S.map(()=>'<span><i></i></span>').join('');
+const count=()=>{cancelAnimationFrame(raf);if(calm)return;const t0=performance.now(),e=[...story.querySelectorAll('[data-n]')].map(x=>[x,+x.dataset.n,+x.dataset.d]);
+ const step=t=>{let on=false;for(const[x,n,d]of e){const p=Math.max(0,Math.min(1,(t-t0-d)/1000));x.textContent=f(Math.round(n*(1-(1-p)**3)));if(p<1)on=true}if(on)raf=requestAnimationFrame(step)};step(t0)};
+const setPause=p=>{paused=p;phone.classList.toggle('paused',p);$('pause').setAttribute('aria-label',p?L('Fortsetzen','Resume'):'Pause');$('pause').innerHTML=`<svg viewBox="0 0 24 24"><path d="${p?'M6 3l14 9-14 9z':'M5 3h5v18H5zM14 3h5v18h-5z'}"/></svg>`};
+const show=i=>{at=Math.max(0,Math.min(S.length-1,i));const s=S[at],[b,g,a]=C[s.c];setPause(false);cancelAnimationFrame(tick);stop?.();stop=null;
+ phone.style.backgroundColor=getComputedStyle(phone).getPropertyValue('--bg');
+ for(const[k,v]of[['--bg',b],['--fg',g],['--ac',a]])phone.style.setProperty(k,`var(${v})`);
+ story.style.animation='none';story.innerHTML=s.h();void story.offsetWidth;story.style.animation='';$('pos').textContent=`${at+1} ${L('von','of')} ${S.length}`;
+ [...$('segs').children].forEach((x,j)=>{x.className=j<at?'done':j===at?(s.s?'cur':'cur hold'):'';if(j===at)x.style.setProperty('--dur',s.s+'s')});
+ $('prev').disabled=!at;$('next').disabled=at===S.length-1;$('pause').style.visibility=s.s&&!calm?'visible':'hidden';
+ if(at===S.length-1){$('open').onclick=()=>dlg.showModal();$('again').onclick=()=>show(0)}
+ s.on?.();count()};
+$('segs').addEventListener('animationend',()=>show(at+1));
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('pause').onclick=()=>setPause(!paused);$('zu').onclick=()=>dlg.close();
+// A tap turns the card, holding for more than 300 ms only pauses
+let hold=0,held=false;
+phone.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;held=false;hold=setTimeout(()=>{held=true;setPause(true)},300)});
+for(const k of['pointerup','pointercancel','pointerleave'])phone.addEventListener(k,()=>{clearTimeout(hold);if(held)setPause(false)});
+phone.addEventListener('click',e=>{if(e.target.closest('button'))return;if(held){held=false;return}const r=phone.getBoundingClientRect();phone.style.setProperty('--x',e.clientX-r.left+'px');phone.style.setProperty('--y',e.clientY-r.top+'px');show(at+(e.clientX-r.left<r.width*.3?-1:1))});
+phone.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(dlg.open)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(at+d)}else if(e.key===' '&&!e.target.closest?.('button')){e.preventDefault();setPause(!paused)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);stop?.()}});
+// Fixed texts and project list
+phone.setAttribute('aria-label',document.title);$('prev').setAttribute('aria-label',L('Zurück','Back'));$('next').setAttribute('aria-label',L('Weiter','Next'));
+$('hint').textContent=L('Tippen oder ← → zum Blättern, halten oder Leertaste zum Pausieren','Tap or ← → to browse, hold or press space to pause');
+$('dt').textContent=L(`Alle Projekte ${Y}`,`All projects in ${Y}`);$('zu').textContent=L('Schließen','Close');
+for(const[i,t]of[['q',L('Projekt suchen','Search projects')],['lang',L('Sprache','Language')],['sort',L('Sortierung','Sort by')]])$(i).setAttribute('aria-label',t);$('q').placeholder=L('Projekt suchen','Search projects');
+$('how').textContent=L(`So wurde gezählt: Commits unter deinen Adressen aus allen Branches, bis ${dl(D.until)}. Nicht dabei sind ${f(D.auto)} automatische Commits, ${f(D.merges)} Merges, doppelte und fremde Commits. Was Agenten unter deinem Namen committet haben, zählt mit.`,`How this was counted: commits under your addresses from all branches, up to ${dl(D.until)}. Left out are ${f(D.auto)} automatic commits, ${f(D.merges)} merges, duplicates and commits by others. Commits that agents made under your name are included.`)+(K.sfrom?' '+L(`Claude-Daten auf diesem Rechner: ${range(K.sfrom,K.sto)}.`,`Claude data on this computer: ${range(K.sfrom,K.sto)}.`):'')+(K.since?' '+L(`Eingaben ab ${dl(K.since)}.`,`Prompts since ${dl(K.since)}.`):'');
+$('lang').add(new Option(L('Alle Sprachen','All languages'),''));[...new Set(D.projects.map(p=>p.lang).filter(Boolean))].sort().forEach(l=>$('lang').add(new Option(l,l)));
+[['n',L('Meiste Commits','Most commits')],['last',L('Zuletzt aktiv','Recently active')],['first',L('Zuerst begonnen','Started first')],['name','Name']].forEach(([v,t])=>$('sort').add(new Option(t,v)));
+const list=()=>{const q=$('q').value.trim().toLowerCase(),l=$('lang').value,k=$('sort').value;
+ const a=D.projects.filter(p=>(!l||p.lang===l)&&(p.name+' '+p.desc).toLowerCase().includes(q)).sort((x,y)=>k==='last'?y.last.localeCompare(x.last):k==='first'?x.first.localeCompare(y.first):k==='name'?x.name.localeCompare(y.name):y.n-x.n);
+ $('cnt').textContent=a.length?L(`${a.length} von ${D.projects.length} Projekten, Zahl = Commits`,`${a.length} of ${D.projects.length} projects, number = commits`):L('Kein Projekt gefunden. Ändere Suche oder Sprache.','No project found. Change the search or language.');
+ $('list').innerHTML=a.map(p=>`<li><div><span>${esc(p.name)}</span><span>${f(p.n)}</span></div>${esc(p.desc)}<em>${[p.lang,p.first===p.last?dd(p.first):dd(p.first)+L(' bis ',' to ')+dd(p.last)].filter(Boolean).map(esc).join(', ')}</em></li>`).join('')};
+['q','lang','sort'].forEach(i=>$(i).addEventListener('input',list));list();
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.projects.map(p=>({[L('Projekt','Project')]:p.name,Commits:p.n,[L('Sprache','Language')]:p.lang,[L('Von','From')]:p.first,[L('Bis','To')]:p.last,[L('Beschreibung','Description')]:p.desc}))));
+show(0);
+}
+</script></body></html>

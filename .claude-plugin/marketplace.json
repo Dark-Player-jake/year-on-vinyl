@@ -1,0 +1,12 @@
+{
+  "name": "year-on-vinyl",
+  "description": "Your year in code, on vinyl.",
+  "owner": { "name": "Dark-Player-jake", "url": "https://github.com/Dark-Player-jake" },
+  "plugins": [
+    {
+      "name": "year-on-vinyl",
+      "description": "Your year in code as a story you can tap through and listen to, built as a private artifact.",
+      "source": "./"
+    }
+  ]
+}
